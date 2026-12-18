@@ -1,3 +1,40 @@
 <!doctype html>
-<html><head><meta charset="utf-8"><title>naxyblue.loc.cc</title></head>
-<body><h1>naxyblue.loc.cc — 域名保活中，一切正常 ✓</h1></body></html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>naxyblue.loc.cc</title>
+<style>
+  html,body{margin:0;height:100%;display:flex;align-items:center;justify-content:center;
+    font-family:-apple-system,"PingFang SC","Microsoft YaHei",sans-serif;
+    background:linear-gradient(135deg,#1d2671,#c33764);color:#fff;}
+  .card{text-align:center;padding:2.4rem 3.4rem;background:rgba(255,255,255,.08);
+    border:1px solid rgba(255,255,255,.2);border-radius:16px;backdrop-filter:blur(6px);}
+  h1{margin:0 0 1.2rem;font-size:1.3rem;font-weight:500;opacity:.9;}
+  .clock{font-size:4rem;font-weight:600;letter-spacing:3px;font-variant-numeric:tabular-nums;}
+  .date{margin-top:.4rem;font-size:1.1rem;opacity:.85;}
+  p{margin:1.3rem 0 0;opacity:.8;font-size:.95rem;}
+</style>
+</head>
+<body>
+<div class="card">
+  <h1>naxyblue.loc.cc</h1>
+  <div class="clock" id="clock">--:--:--</div>
+  <div class="date" id="date">----</div>
+  <p>域名保活中 · 一切正常 ✓</p>
+</div>
+<script>
+function tick(){
+  const now=new Date();
+  document.getElementById('clock').textContent=new Intl.DateTimeFormat('zh-CN',{
+    timeZone:'Asia/Shanghai',hourCycle:'h23',hour12:false,
+    hour:'2-digit',minute:'2-digit',second:'2-digit'
+  }).format(now);
+  document.getElementById('date').textContent=new Intl.DateTimeFormat('zh-CN',{
+    timeZone:'Asia/Shanghai',year:'numeric',month:'long',day:'numeric',weekday:'long'
+  }).format(now);
+}
+tick();setInterval(tick,1000);
+</script>
+</body>
+</html>
