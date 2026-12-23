@@ -88,13 +88,17 @@
   .yc-bar{height:8px;border-radius:999px;background:rgba(255,255,255,.12);overflow:hidden;margin-bottom:.45rem}
   .yc-fill{height:100%;border-radius:999px;background:linear-gradient(90deg,#9ff0b0,#ffe08a);transition:width .3s}
   .yc-foot{font-size:.78rem;opacity:.6;margin-bottom:2px}
-  .flip{display:flex;align-items:stretch;gap:8px;margin-bottom:14px}
-  .flip-nav{flex:0 0 auto;font-size:1.7rem;line-height:1;padding:.2rem .7rem;background:rgba(255,255,255,.08);
-    border:1px solid var(--line);border-radius:12px;cursor:pointer;color:var(--txt);transition:.15s;display:flex;align-items:center}
+  .flip{margin-bottom:14px}
+  .flip-bar{display:flex;align-items:center;justify-content:space-between;gap:8px;margin-bottom:8px}
+  .flip-nav{flex:0 0 auto;font-size:1.5rem;line-height:1;padding:.3rem .8rem;background:rgba(255,255,255,.08);
+    border:1px solid var(--line);border-radius:10px;cursor:pointer;color:var(--txt);transition:.15s}
   .flip-nav:hover{background:rgba(255,255,255,.2)}
-  .flip-body{flex:1;text-align:center;padding:.7rem 1rem 1rem;background:rgba(0,0,0,.16);
+  .flip-today{flex:0 0 auto;font-size:.85rem;padding:.4rem .7rem;background:rgba(255,255,255,.08);
+    border:1px solid var(--line);border-radius:10px;cursor:pointer;color:var(--txt);transition:.15s}
+  .flip-today:hover{background:rgba(255,255,255,.2)}
+  .flip-title{flex:1;text-align:center;font-size:.9rem;opacity:.85;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+  .flip-body{text-align:center;padding:.7rem 1rem 1rem;background:rgba(0,0,0,.16);
     border:1px solid var(--line);border-radius:12px}
-  .flip-ym{font-size:.88rem;opacity:.78}
   .flip-big{font-size:3.4rem;font-weight:700;line-height:1.05;font-variant-numeric:tabular-nums}
   .flip-lunar{font-size:1.2rem;color:var(--gold);margin-top:.25rem}
   .flip-ganzhi{font-size:.88rem;opacity:.8;margin-top:.15rem}
@@ -8948,9 +8952,13 @@ function renderAlmanac(){
   s.getFestivals().forEach(x=>tags.push(x));
   if(l.getOtherFestivals().length)tags.push(l.getOtherFestivals().join('、'));
   let h=`<div class="flip">
-    <button class="flip-nav" id="flip-prev" type="button" title="前一天">‹</button>
+    <div class="flip-bar">
+      <button class="flip-nav" id="flip-prev" type="button" title="前一天">‹</button>
+      <div class="flip-title">${sel.y}年${sel.m}月 · 星期${wd}${tags.length?' · '+tags.map(t=>esc(t)).join(' · '):''}</div>
+      <button class="flip-today" id="flip-today" type="button">今天</button>
+      <button class="flip-nav" id="flip-next" type="button" title="后一天">›</button>
+    </div>
     <div class="flip-body">
-      <div class="flip-ym">${sel.y}年${sel.m}月 · 星期${wd}${tags.length?' · '+tags.map(t=>esc(t)).join(' · '):''}</div>
       <div class="flip-big">${sel.d}</div>
       <div class="flip-lunar">农历${esc(l.getMonthInChinese())}月${esc(l.getDayInChinese())}</div>
       <div class="flip-ganzhi">${esc(l.getYearInGanZhi())}年 ${esc(l.getMonthInGanZhi())}月 ${esc(l.getDayInGanZhi())}日</div>
@@ -8959,7 +8967,6 @@ function renderAlmanac(){
         <div class="flip-ji"><b>忌</b> ${ji.length?esc(ji.join(' · ')):'诸事不忌'}</div>
       </div>
     </div>
-    <button class="flip-nav" id="flip-next" type="button" title="后一天">›</button>
   </div>`;
   h+=`<div class="actions"><button id="copy" type="button">复制黄历</button> <button id="share" type="button" class="primary">生成图片</button></div>`;
   const next=l.getNextJieQi(),prev=l.getPrevJieQi();
@@ -9003,6 +9010,7 @@ function renderAlmanac(){
   document.getElementById('share').onclick=genShareImage;
   document.getElementById('flip-prev').onclick=()=>flipDay(-1);
   document.getElementById('flip-next').onclick=()=>flipDay(1);
+  document.getElementById('flip-today').onclick=goToday;
   const fb=document.querySelector('.flip-body');
   if(fb){fb.classList.remove('anim');void fb.offsetWidth;fb.classList.add('anim');}
 }
