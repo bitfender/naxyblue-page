@@ -3,13 +3,36 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>naxyblue.loc.cc · 日历®</title>
+<title>naxyblue.loc.cc · 日历∮</title>
 <style>
   :root{--glass:rgba(255,255,255,.09);--line:rgba(255,255,255,.18);--txt:#fff;--sub:rgba(255,255,255,.75);--green:#9ff0b0;--red:#ffb0b0;--gold:#ffe08a}
   *{box-sizing:border-box}
+  [hidden]{display:none!important}
   html,body{margin:0;min-height:100%;font-family:-apple-system,"PingFang SC","Microsoft YaHei",sans-serif;
     background:linear-gradient(135deg,#1d2671,#c33764);background-attachment:fixed;color:var(--txt);}
   body{display:flex;flex-direction:column;align-items:center;padding:28px 14px 40px;gap:16px}
+  html{scroll-behavior:smooth}
+  .site-head{width:100%;max-width:720px;text-align:left}
+  .brand{font-size:1.35rem;font-weight:700;letter-spacing:1px;margin-bottom:10px}
+  .menu{position:sticky;top:0;z-index:100;display:flex;gap:6px;flex-wrap:wrap;width:100%;max-width:720px;padding:.55rem 0}
+  .menu-item{color:var(--txt);text-decoration:none;background:#2b3274;
+    border:1px solid var(--line);border-radius:999px;padding:.45rem 1rem;font-size:.9rem;transition:.15s}
+  .menu-item:hover{background:rgba(255,255,255,.22)}
+  .menu-item.on{background:rgba(255,255,255,.3);border-color:#fff}
+  #sec-time{text-align:center}
+  section{scroll-margin-top:76px}
+  .time-top{display:flex;align-items:center;justify-content:center;gap:18px;flex-wrap:wrap}
+  .ym-sel{display:flex;gap:6px;align-items:center}
+  .ym-sel select{font:inherit;color:var(--txt);background:rgba(255,255,255,.1);
+    border:1px solid var(--line);border-radius:9px;padding:.4rem .6rem;font-size:.95rem;color-scheme:dark}
+  .fest-list{display:flex;flex-direction:column;gap:6px}
+  .fest-item{display:flex;align-items:center;gap:12px;padding:.55rem .7rem;background:rgba(0,0,0,.14);
+    border:1px solid var(--line);border-radius:9px;font-size:.9rem}
+  .fest-item .f-day{flex:0 0 auto;font-weight:700;color:var(--gold);min-width:44px;text-align:center}
+  .fest-item .f-name{flex:1}
+  .fest-item .f-type{flex:0 0 auto;font-size:.74rem;opacity:.65;background:rgba(255,255,255,.1);
+    padding:.15rem .5rem;border-radius:999px}
+  .fest-item .f-days{flex:0 0 auto;font-size:.8rem;opacity:.7;white-space:nowrap}
   .card{background:var(--glass);border:1px solid var(--line);border-radius:16px;backdrop-filter:blur(8px);
     -webkit-backdrop-filter:blur(8px);box-shadow:0 8px 32px rgba(0,0,0,.16);width:100%;max-width:720px}
   .hero{text-align:center;padding:1.8rem 2rem 1.5rem}
@@ -20,9 +43,10 @@
   .panel{padding:1.15rem 1.25rem 1.35rem}
   .bar{display:flex;align-items:center;justify-content:space-between;gap:8px;margin-bottom:.85rem}
   .bar h2{margin:0;font-size:1.1rem;font-weight:600;letter-spacing:.5px}
-  .nav{display:flex;gap:6px;align-items:center}
+  #sec-festival .bar,#sec-calc .bar{border-bottom:1px solid var(--line);padding-bottom:.7rem;margin-bottom:1rem}
+  .nav{display:flex;gap:6px;align-items:center;flex-shrink:0}
   button{font:inherit;cursor:pointer;color:var(--txt);background:rgba(255,255,255,.12);
-    border:1px solid var(--line);border-radius:9px;padding:.34rem .7rem;font-size:.86rem;transition:.15s}
+    border:1px solid var(--line);border-radius:9px;padding:.34rem .7rem;font-size:.86rem;transition:.15s;white-space:nowrap}
   button:hover{background:rgba(255,255,255,.22)}
   .grid{display:grid;grid-template-columns:repeat(7,1fr);gap:5px}
   .wd{text-align:center;font-size:.78rem;opacity:.7;padding:2px 0 5px}
@@ -52,6 +76,10 @@
   .meta div{background:rgba(255,255,255,.05);border-radius:8px;padding:.42rem .6rem}
   .meta b{color:var(--gold);font-weight:600;margin-right:5px}
   .wide{grid-column:1/-1}
+  .meta-more{margin-top:7px}
+  .meta-toggle{display:block;margin:10px auto 0;font:inherit;cursor:pointer;color:var(--sub);
+    background:transparent;border:none;padding:.3rem .6rem;font-size:.82rem;opacity:.8}
+  .meta-toggle:hover{opacity:1}
   .foot{text-align:center;font-size:.76rem;opacity:.6;margin-top:18px}
   .countdown{text-align:center;font-size:.92rem;opacity:.9;margin-top:.55rem;letter-spacing:.5px}
   #copy{margin-left:auto}
@@ -59,6 +87,10 @@
     background:rgba(0,0,0,.78);color:#fff;padding:.5rem 1.05rem;border-radius:999px;font-size:.86rem;
     opacity:0;transition:.25s;pointer-events:none;z-index:99}
   .toast.show{opacity:1;transform:translateX(-50%) translateY(0)}
+  .totop{position:fixed;right:18px;bottom:22px;width:46px;height:46px;border-radius:50%;
+    background:rgba(255,255,255,.22);border:1px solid var(--line);
+    color:var(--txt);font-size:1.3rem;cursor:pointer;z-index:999;transition:.25s;
+    display:flex;align-items:center;justify-content:center}
   .dc-tabs{display:flex;gap:6px;margin-bottom:14px;flex-wrap:wrap}
   .dc-tab{font:inherit;cursor:pointer;color:var(--txt);background:rgba(255,255,255,.12);
     border:1px solid var(--line);border-radius:9px;padding:.4rem .85rem;font-size:.88rem;transition:.15s}
@@ -121,17 +153,32 @@
 </style>
 </head>
 <body>
-<div class="card hero">
-  <h1>naxyblue.loc.cc</h1>
-  <div class="clock" id="clock">--:--:--</div>
-  <div class="date" id="date">----</div>
-  <p class="keep">域名保活中 · 一切正常 ✓</p>
-  <div class="countdown" id="countdown"></div>
-</div>
+<header class="site-head">
+  <div class="brand">naxyblue 工具站</div>
+</header>
+<nav class="menu">
+  <a class="menu-item on" data-s="time" href="#sec-time">时间</a>
+  <a class="menu-item" data-s="calendar" href="#sec-calendar">日历</a>
+  <a class="menu-item" data-s="almanac" href="#sec-almanac">黄历</a>
+  <a class="menu-item" data-s="festival" href="#sec-festival">节日/气</a>
+  <a class="menu-item" data-s="calc" href="#sec-calc">日期计算</a>
+</nav>
 
-<div class="card panel">
+<section class="card panel" id="sec-time">
+  <div class="time-top">
+    <div class="clock" id="clock">--:--:--</div>
+    <div class="date" id="date">----</div>
+  </div>
+  <div class="year-card" id="year-progress"></div>
+  <div class="countdown" id="countdown"></div>
+</section>
+
+<section class="card panel" id="sec-calendar">
   <div class="bar">
-    <h2 id="mtitle">日历 · 老黄历</h2>
+    <div class="ym-sel">
+      <select id="cal-year"></select>
+      <select id="cal-month"></select>
+    </div>
     <div class="nav">
       <button id="prev" title="上个月">‹</button>
       <button id="today">今天</button>
@@ -139,10 +186,19 @@
     </div>
   </div>
   <div class="grid" id="cal"></div>
-  <div class="almanac" id="almanac"></div>
-</div>
+</section>
 
-<div class="card panel">
+<section class="card panel" id="sec-almanac">
+  <div class="bar"><h2>黄历</h2></div>
+  <div class="almanac" id="almanac"></div>
+</section>
+
+<section class="card panel" id="sec-festival">
+  <div class="bar"><h2>节日/气</h2></div>
+  <div class="fest-list" id="fest-list"></div>
+</section>
+
+<section class="card panel" id="sec-calc">
   <div class="bar"><h2>日期计算</h2></div>
   <div class="dc-tabs">
     <button class="dc-tab on" data-tab="diff">日期差</button>
@@ -190,6 +246,7 @@
 
 <div class="foot">北京时间 · 农历/宜忌由 lunar-javascript 本地计算，无需联网</div>
 <div class="toast" id="toast"></div>
+<button class="totop" id="totop" type="button" title="回到顶部">↑</button>
 
 <script>
 /* ===== lunar-javascript v1.7.9 (bundled) ===== */
@@ -8781,7 +8838,7 @@ function tick(){
   document.getElementById('clock').textContent=`${now.h}:${now.mi}:${now.s}`;
   document.getElementById('date').textContent=new Intl.DateTimeFormat('zh-CN',{
     timeZone:'Asia/Shanghai',year:'numeric',month:'long',day:'numeric',weekday:'long'}).format(new Date());
-  if(prevD!==now.d)renderCountdown();
+  if(prevD!==now.d){renderCountdown();renderYearProgress();}
 }
 tick();setInterval(tick,1000);
 
@@ -8817,6 +8874,32 @@ function renderCountdown(){
   else parts.push(`距春节 ${dsf} 天`);
   document.getElementById('countdown').textContent=parts.join(' · ');
 }
+function renderYearProgress(){
+  const el=document.getElementById('year-progress');
+  if(!el)return;
+  const doy=dayOfYear(now.y,now.m,now.d);
+  const diy=daysInYear(now.y);
+  el.innerHTML=`<div class="yc-head"><span class="yc-title">全年进度</span><span class="yc-num">第 ${doy} 天 · 距年底 ${diy-doy} 天</span></div>
+    <div class="yc-bar"><div class="yc-fill" style="width:${(doy/diy*100).toFixed(1)}%"></div></div>
+    <div class="yc-foot">${now.y} 年共 ${diy} 天</div>`;
+}
+function bindMenu(){
+  const items=document.querySelectorAll('.menu-item');
+  const secs=['time','calendar','almanac','festival','calc'];
+  window.addEventListener('scroll',()=>{
+    let cur='time';
+    for(const s of secs){
+      const el=document.getElementById('sec-'+s);
+      if(el && el.getBoundingClientRect().top < 140) cur=s;
+    }
+    items.forEach(m=>m.classList.toggle('on',m.dataset.s===cur));
+  });
+}
+function bindTotop(){
+  const btn=document.getElementById('totop');
+  if(!btn)return;
+  btn.onclick=()=>window.scrollTo({top:0,behavior:'smooth'});
+}
 
 function dayLabel(s,l){
   const jq=l.getJieQi();if(jq)return {t:jq,c:'jq'};
@@ -8826,7 +8909,12 @@ function dayLabel(s,l){
   return {t:l.getDayInChinese(),c:''};
 }
 function renderCal(){
-  document.getElementById('mtitle').textContent=`${viewY}年 ${viewM}月`;
+  ['cal'].forEach(p=>{
+    const ys=document.getElementById(p+'-year');
+    const ms=document.getElementById(p+'-month');
+    if(ys)ys.value=viewY;
+    if(ms)ms.value=viewM;
+  });
   const rows=[];
   rows.push(...WEEK.map(w=>`<div class="wd">${w}</div>`));
   const first=new Date(viewY,viewM-1,1).getDay();
@@ -8844,6 +8932,45 @@ function renderCal(){
   el.querySelectorAll('.cell[data-d]').forEach(c=>c.onclick=()=>{
     sel={y:viewY,m:viewM,d:+c.dataset.d};writeHash();renderCal();renderAlmanac();
   });
+}
+function initYearMonth(){
+  ['cal'].forEach(p=>{
+    const ys=document.getElementById(p+'-year');
+    const ms=document.getElementById(p+'-month');
+    if(!ys||!ms)return;
+    for(let y=2100;y>=1900;y--){
+      const o=document.createElement('option');
+      o.value=y;o.textContent=y+'年';
+      ys.appendChild(o);
+    }
+    for(let m=1;m<=12;m++){
+      const o=document.createElement('option');
+      o.value=m;o.textContent=m+'月';
+      ms.appendChild(o);
+    }
+    ys.onchange=()=>{viewY=+ys.value;renderCal();renderFestivals();};
+    ms.onchange=()=>{viewM=+ms.value;renderCal();renderFestivals();};
+  });
+}
+function renderFestivals(){
+  const list=document.getElementById('fest-list');
+  if(!list)return;
+  const base=new Date(now.y,now.m-1,now.d);
+  const items=[];
+  for(let i=0;i<180;i++){
+    const dt=new Date(base.getTime()+i*86400000);
+    const y=dt.getFullYear(),m=dt.getMonth()+1,d=dt.getDate();
+    const s=Solar.fromYmd(y,m,d),l=s.getLunar();
+    const jq=l.getJieQi();
+    if(jq)items.push({m,d,type:'节气',name:jq,days:i});
+    s.getFestivals().forEach(n=>items.push({m,d,type:'节日',name:n,days:i}));
+    l.getFestivals().forEach(n=>items.push({m,d,type:'节日',name:n,days:i}));
+  }
+  if(!items.length){
+    list.innerHTML='<div style="padding:.5rem 0;opacity:.6">近期无节日或节气</div>';
+    return;
+  }
+  list.innerHTML=items.slice(0,5).map(it=>`<div class="fest-item"><span class="f-day">${it.m}月${it.d}日</span><span class="f-name">${esc(it.name)}</span><span class="f-type">${it.type}</span><span class="f-days">${it.days===0?'今天':it.days+'天后'}</span></div>`).join('');
 }
 function esc(x){return String(x).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));}
 function metaRow(label,val,wide){return `<div class="${wide?'wide':''}"><b>${label}</b>${esc(val)}</div>`;}
@@ -8954,7 +9081,7 @@ function renderAlmanac(){
   let h=`<div class="flip">
     <div class="flip-bar">
       <button class="flip-nav" id="flip-prev" type="button" title="前一天">‹</button>
-      <div class="flip-title">${sel.y}年${sel.m}月 · 星期${wd}${tags.length?' · '+tags.map(t=>esc(t)).join(' · '):''}</div>
+      <div class="flip-title">星期${wd}${tags.length?' · '+tags.map(t=>esc(t)).join(' · '):''}</div>
       <button class="flip-today" id="flip-today" type="button">今天</button>
       <button class="flip-nav" id="flip-next" type="button" title="后一天">›</button>
     </div>
@@ -8970,47 +9097,43 @@ function renderAlmanac(){
   </div>`;
   h+=`<div class="actions"><button id="copy" type="button">复制黄历</button> <button id="share" type="button" class="primary">生成图片</button></div>`;
   const next=l.getNextJieQi(),prev=l.getPrevJieQi();
-  const items=[
+  const coreItems=[
     metaRow('干支',`${l.getYearInGanZhi()}(${l.getYearShengXiao()}年) ${l.getMonthInGanZhi()} ${l.getDayInGanZhi()}`),
+    metaRow('星宿',`${l.getXiu()}宿 · ${l.getZheng()} · ${l.getAnimal()}`),
+    metaRow('星座',s.getXingZuo()+'座'),
+    metaRow('节气',prev.getName()+' '+prev.getSolar().toYmd()+' → '+next.getName()+' '+next.getSolar().toYmd())
+  ];
+  const moreItems=[
     metaRow('纳音',l.getDayNaYin()),
     metaRow('冲煞',`冲${l.getDayChongDesc()} 煞${l.getDaySha()}`),
-    metaRow('星宿',`${l.getXiu()}宿 · ${l.getZheng()} · ${l.getAnimal()}`),
     metaRow('喜神',l.getDayPositionXiDesc()),
     metaRow('财神',l.getDayPositionCaiDesc()),
     metaRow('福神',l.getDayPositionFuDesc()),
     metaRow('太岁',l.getDayPositionTaiSuiDesc()),
     metaRow('值日',`${l.getDayTianShenType()}（${l.getDayTianShenLuck()}）`),
     metaRow('九星',l.getDayNineStar().toString()),
-    metaRow('星座',s.getXingZuo()+'座'),
-    metaRow('节气',prev.getName()+' '+prev.getSolar().toYmd()+' → '+next.getName()+' '+next.getSolar().toYmd()),
     metaRow('吉神',l.getDayJiShen().join('、')||'无',true),
     metaRow('凶煞',l.getDayXiongSha().join('、')||'无',true),
     metaRow('彭祖百忌',l.getPengZuGan()+'；'+l.getPengZuZhi(),true),
     metaRow('禄',l.getDayLu(),true)
   ];
   h+=`<div class="sec-title">黄历详情</div>`;
-  h+=`<div class="meta">${items.join('')}</div>`;
-  const doy=dayOfYear(sel.y,sel.m,sel.d);
-  const diy=daysInYear(sel.y);
-  const evts=upcomingEvents();
-  let yc=`<div class="year-card">
-    <div class="yc-head"><span class="yc-title">全年进度</span><span class="yc-num">第 ${doy} 天 · 距年底 ${diy-doy} 天</span></div>
-    <div class="yc-bar"><div class="yc-fill" style="width:${(doy/diy*100).toFixed(1)}%"></div></div>
-    <div class="yc-foot">${sel.y} 年共 ${diy} 天</div>`;
-  if(evts.length){
-    yc+=`<div class="evt-title">之后的节日与节气</div>`;
-    evts.forEach(e=>{
-      yc+=`<div class="evt"><span class="n">${esc(e.n)}${e.t==='节气'?'（节气）':''}</span><span class="d">${e.date} · ${e.days}天后</span></div>`;
-    });
-  }
-  yc+=`</div>`;
-  h+=yc;
+  h+=`<div class="meta">${coreItems.join('')}</div>`;
+  h+=`<button class="meta-toggle" id="meta-toggle" type="button">展开更多 ▾</button>`;
+  h+=`<div class="meta meta-more" id="meta-more" hidden>${moreItems.join('')}</div>`;
   document.getElementById('almanac').innerHTML=h;
   document.getElementById('copy').onclick=copyAlmanac;
   document.getElementById('share').onclick=genShareImage;
   document.getElementById('flip-prev').onclick=()=>flipDay(-1);
   document.getElementById('flip-next').onclick=()=>flipDay(1);
   document.getElementById('flip-today').onclick=goToday;
+  document.getElementById('meta-toggle').onclick=()=>{
+    const m=document.getElementById('meta-more');
+    const b=document.getElementById('meta-toggle');
+    const willHide=!m.hidden;
+    m.hidden=willHide;
+    b.textContent=willHide?'收起 ▴':'展开更多 ▾';
+  };
   const fb=document.querySelector('.flip-body');
   if(fb){fb.classList.remove('anim');void fb.offsetWidth;fb.classList.add('anim');}
 }
@@ -9021,6 +9144,7 @@ function flipDay(delta){
   writeHash();
   renderCal();
   renderAlmanac();
+  renderFestivals();
 }
 function dayOfYear(y,m,d){return Math.round((new Date(y,m-1,d)-new Date(y,0,1))/86400000)+1;}
 function daysInYear(y){return (y%4===0&&y%100!==0)||y%400===0?366:365;}
@@ -9142,9 +9266,9 @@ function calcLunar(){
     out.innerHTML=`<span class="dim">无效的农历日期：${y}年${leap?'闰':''}${m}月${d}日</span>`;
   }
 }
-function prevMonth(){viewM--;if(viewM<1){viewM=12;viewY--;}renderCal();}
-function nextMonth(){viewM++;if(viewM>12){viewM=1;viewY++;}renderCal();}
-function goToday(){now=bjParts(new Date());viewY=now.y;viewM=now.m;sel={y:now.y,m:now.m,d:now.d};writeHash();renderCal();renderAlmanac();renderCountdown();}
+function prevMonth(){viewM--;if(viewM<1){viewM=12;viewY--;}renderCal();renderFestivals();}
+function nextMonth(){viewM++;if(viewM>12){viewM=1;viewY++;}renderCal();renderFestivals();}
+function goToday(){now=bjParts(new Date());viewY=now.y;viewM=now.m;sel={y:now.y,m:now.m,d:now.d};writeHash();renderCal();renderAlmanac();renderCountdown();renderFestivals();}
 function bindKeyboard(){
   document.addEventListener('keydown',(e)=>{
     const t=e.target;
@@ -9158,6 +9282,32 @@ function bindKeyboard(){
     }
   });
 }
+function bindSwipe(){
+  const el=document.getElementById('sec-calendar');
+  if(!el)return;
+  let sx=0,sy=0;
+  el.addEventListener('touchstart',(e)=>{sx=e.touches[0].clientX;sy=e.touches[0].clientY;},{passive:true});
+  el.addEventListener('touchend',(e)=>{
+    const dx=e.changedTouches[0].clientX-sx;
+    const dy=e.changedTouches[0].clientY-sy;
+    if(Math.abs(dx)>50 && Math.abs(dx)>Math.abs(dy)){
+      if(dx<0)nextMonth(); else prevMonth();
+    }
+  },{passive:true});
+}
+function bindSwipeAlmanac(){
+  const el=document.getElementById('sec-almanac');
+  if(!el)return;
+  let sx=0,sy=0;
+  el.addEventListener('touchstart',(e)=>{sx=e.touches[0].clientX;sy=e.touches[0].clientY;},{passive:true});
+  el.addEventListener('touchend',(e)=>{
+    const dx=e.changedTouches[0].clientX-sx;
+    const dy=e.changedTouches[0].clientY-sy;
+    if(Math.abs(dx)>50 && Math.abs(dx)>Math.abs(dy)){
+      if(dx<0)flipDay(1); else flipDay(-1);
+    }
+  },{passive:true});
+}
 document.getElementById('prev').onclick=prevMonth;
 document.getElementById('next').onclick=nextMonth;
 document.getElementById('today').onclick=goToday;
@@ -9165,8 +9315,9 @@ window.addEventListener('hashchange',()=>{
   const h=hashToSel();
   if(h){sel={y:h.y,m:h.mo,d:h.d};viewY=h.y;viewM=h.mo;renderCal();renderAlmanac();}
 });
-renderCal();renderAlmanac();renderCountdown();
-initDC();bindDC();bindKeyboard();switchTab('diff');calcDiff();calcAdd();calcCountdown();calcBirthday();calcLunar();
+initYearMonth();
+renderCal();renderAlmanac();renderFestivals();renderCountdown();renderYearProgress();bindMenu();bindTotop();
+initDC();bindDC();bindKeyboard();bindSwipe();bindSwipeAlmanac();switchTab('diff');calcDiff();calcAdd();calcCountdown();calcBirthday();calcLunar();
 </script>
 </body>
 </html>
