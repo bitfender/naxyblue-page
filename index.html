@@ -53,7 +53,67 @@
   .meta b{color:var(--gold);font-weight:600;margin-right:5px}
   .wide{grid-column:1/-1}
   .foot{text-align:center;font-size:.76rem;opacity:.6;margin-top:18px}
-  @media(max-width:480px){.cell{min-height:52px}.cell .g{font-size:.95rem}.cell .l{font-size:.64rem}.yj{grid-template-columns:1fr}}
+  .countdown{text-align:center;font-size:.92rem;opacity:.9;margin-top:.55rem;letter-spacing:.5px}
+  #copy{margin-left:auto}
+  .toast{position:fixed;left:50%;bottom:34px;transform:translateX(-50%) translateY(16px);
+    background:rgba(0,0,0,.78);color:#fff;padding:.5rem 1.05rem;border-radius:999px;font-size:.86rem;
+    opacity:0;transition:.25s;pointer-events:none;z-index:99}
+  .toast.show{opacity:1;transform:translateX(-50%) translateY(0)}
+  .dc-tabs{display:flex;gap:6px;margin-bottom:14px;flex-wrap:wrap}
+  .dc-tab{font:inherit;cursor:pointer;color:var(--txt);background:rgba(255,255,255,.12);
+    border:1px solid var(--line);border-radius:9px;padding:.4rem .85rem;font-size:.88rem;transition:.15s}
+  .dc-tab:hover{background:rgba(255,255,255,.22)}
+  .dc-tab.on{background:rgba(255,255,255,.3);border-color:#fff}
+  .dc-row{display:flex;gap:8px;align-items:center;flex-wrap:wrap;margin-bottom:12px}
+  .dc-row input[type=date],.dc-row input[type=number],.dc-row select{
+    font:inherit;color:var(--txt);background:rgba(255,255,255,.1);border:1px solid var(--line);
+    border-radius:9px;padding:.45rem .7rem;font-size:.92rem}
+  .dc-row input[type=date],.dc-row select{color-scheme:dark}
+  .dc-row input[type=number]{width:90px}
+  .dc-sep{opacity:.6}
+  .dc-out{margin-top:4px;background:rgba(0,0,0,.18);border:1px solid var(--line);border-radius:12px;
+    padding:.8rem .95rem;font-size:.92rem;line-height:1.7;min-height:2.4em}
+  .dc-out .big{font-size:1.15rem;font-weight:600;color:var(--gold)}
+  .dc-out b{color:var(--gold)}
+  .dc-out .dim{opacity:.72;font-size:.84rem}
+  .evt-title{font-size:.85rem;font-weight:700;margin:14px 0 6px;letter-spacing:1px;opacity:.85}
+  .evt{display:flex;justify-content:space-between;align-items:center;gap:10px;padding:.35rem 0;border-bottom:1px dashed var(--line)}
+  .evt:last-child{border-bottom:none}
+  .evt .n{opacity:.9}
+  .evt .d{opacity:.6;font-size:.82rem;white-space:nowrap}
+  .year-card{margin-top:14px;background:rgba(0,0,0,.16);border:1px solid var(--line);border-radius:12px;padding:.9rem 1rem}
+  .yc-head{display:flex;justify-content:space-between;align-items:baseline;gap:10px;margin-bottom:.5rem}
+  .yc-title{font-size:.9rem;font-weight:700;letter-spacing:1px;opacity:.85}
+  .yc-num{font-size:.9rem;color:var(--gold)}
+  .yc-bar{height:8px;border-radius:999px;background:rgba(255,255,255,.12);overflow:hidden;margin-bottom:.45rem}
+  .yc-fill{height:100%;border-radius:999px;background:linear-gradient(90deg,#9ff0b0,#ffe08a);transition:width .3s}
+  .yc-foot{font-size:.78rem;opacity:.6;margin-bottom:2px}
+  .flip{display:flex;align-items:stretch;gap:8px;margin-bottom:14px}
+  .flip-nav{flex:0 0 auto;font-size:1.7rem;line-height:1;padding:.2rem .7rem;background:rgba(255,255,255,.08);
+    border:1px solid var(--line);border-radius:12px;cursor:pointer;color:var(--txt);transition:.15s;display:flex;align-items:center}
+  .flip-nav:hover{background:rgba(255,255,255,.2)}
+  .flip-body{flex:1;text-align:center;padding:.7rem 1rem 1rem;background:rgba(0,0,0,.16);
+    border:1px solid var(--line);border-radius:12px}
+  .flip-ym{font-size:.88rem;opacity:.78}
+  .flip-big{font-size:3.4rem;font-weight:700;line-height:1.05;font-variant-numeric:tabular-nums}
+  .flip-lunar{font-size:1.2rem;color:var(--gold);margin-top:.25rem}
+  .flip-ganzhi{font-size:.88rem;opacity:.8;margin-top:.15rem}
+  .flip-yj{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:.8rem;text-align:left}
+  .flip-yi,.flip-ji{font-size:.84rem;line-height:1.55;padding:.55rem .7rem;border-radius:9px;background:rgba(255,255,255,.05)}
+  .flip-yi b{color:var(--green)}
+  .flip-ji b{color:var(--red)}
+  .actions{display:flex;justify-content:flex-end;gap:8px;margin:12px 0 14px}
+  .actions button{font:inherit;cursor:pointer;color:var(--txt);background:rgba(255,255,255,.12);
+    border:1px solid var(--line);border-radius:9px;padding:.45rem .95rem;font-size:.88rem;transition:.15s}
+  .actions button:hover{background:rgba(255,255,255,.22)}
+  .actions button.primary{background:rgba(255,224,138,.18);border-color:rgba(255,224,138,.5);color:var(--gold)}
+  .actions button.primary:hover{background:rgba(255,224,138,.32)}
+  .sec-title{font-size:.85rem;font-weight:700;letter-spacing:1px;opacity:.85;margin:16px 0 8px}
+  @keyframes flipIn{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:translateY(0)}}
+  .flip-body.anim{animation:flipIn .22s ease}
+  .dc-check{display:flex;align-items:center;gap:5px;font-size:.88rem}
+  .dc-check input{accent-color:#9ff0b0;width:16px;height:16px}
+  @media(max-width:480px){.cell{min-height:52px}.cell .g{font-size:.95rem}.cell .l{font-size:.64rem}.yj{grid-template-columns:1fr}.flip-big{font-size:2.6rem}.flip-yj{grid-template-columns:1fr}}
 </style>
 </head>
 <body>
@@ -62,6 +122,7 @@
   <div class="clock" id="clock">--:--:--</div>
   <div class="date" id="date">----</div>
   <p class="keep">域名保活中 · 一切正常 ✓</p>
+  <div class="countdown" id="countdown"></div>
 </div>
 
 <div class="card panel">
@@ -77,7 +138,54 @@
   <div class="almanac" id="almanac"></div>
 </div>
 
+<div class="card panel">
+  <div class="bar"><h2>日期计算</h2></div>
+  <div class="dc-tabs">
+    <button class="dc-tab on" data-tab="diff">日期差</button>
+    <button class="dc-tab" data-tab="add">日期加减</button>
+    <button class="dc-tab" data-tab="countdown">倒计时</button>
+    <button class="dc-tab" data-tab="birthday">生日</button>
+    <button class="dc-tab" data-tab="lunar">农历查公历</button>
+  </div>
+  <div class="dc-pane" id="pane-diff">
+    <div class="dc-row">
+      <input type="date" id="dcd1"><span class="dc-sep">→</span><input type="date" id="dcd2">
+    </div>
+    <div class="dc-out" id="dco-diff"></div>
+  </div>
+  <div class="dc-pane" id="pane-add" hidden>
+    <div class="dc-row">
+      <input type="date" id="dca-date">
+      <select id="dca-op"><option value="+">＋</option><option value="-">－</option></select>
+      <input type="number" id="dca-n" value="0">
+      <select id="dca-unit">
+        <option value="d">天</option><option value="w">周</option>
+        <option value="m">月</option><option value="y">年</option>
+      </select>
+    </div>
+    <div class="dc-out" id="dco-add"></div>
+  </div>
+  <div class="dc-pane" id="pane-countdown" hidden>
+    <div class="dc-row"><input type="date" id="dcc-date"></div>
+    <div class="dc-out" id="dco-countdown"></div>
+  </div>
+  <div class="dc-pane" id="pane-birthday" hidden>
+    <div class="dc-row"><input type="date" id="dcb-date"></div>
+    <div class="dc-out" id="dco-birthday"></div>
+  </div>
+  <div class="dc-pane" id="pane-lunar" hidden>
+    <div class="dc-row">
+      <input type="number" id="lun-y" value="2026" min="1900" max="2100"> 年
+      <input type="number" id="lun-m" value="1" min="1" max="12"> 月
+      <label class="dc-check"><input type="checkbox" id="lun-leap"> 闰月</label>
+      <input type="number" id="lun-d" value="1" min="1" max="30"> 日
+    </div>
+    <div class="dc-out" id="dco-lunar"></div>
+  </div>
+</div>
+
 <div class="foot">北京时间 · 农历/宜忌由 lunar-javascript 本地计算，无需联网</div>
+<div class="toast" id="toast"></div>
 
 <script>
 /* ===== lunar-javascript v1.7.9 (bundled) ===== */
@@ -8640,19 +8748,72 @@ function bjParts(d){
   return {y:+o.year,m:+o.month,d:+o.day,h:o.hour,mi:o.minute,s:o.second};
 }
 const WEEK=['日','一','二','三','四','五','六'];
+
 let now=bjParts(new Date());
 let viewY=now.y,viewM=now.m;
 let sel={y:now.y,m:now.m,d:now.d};
 
+/* URL hash 分享定位 */
+function hashToSel(){
+  const m=location.hash.match(/^#(\d{4})-(\d{1,2})-(\d{1,2})$/);
+  if(!m)return null;
+  const y=+m[1],mo=+m[2],d=+m[3];
+  if(y<1900||y>2100||mo<1||mo>12||d<1||d>31)return null;
+  const dt=new Date(y,mo-1,d);
+  if(dt.getFullYear()!==y||dt.getMonth()!==mo-1||dt.getDate()!==d)return null;
+  return {y,mo,d};
+}
+function writeHash(){
+  history.replaceState(null,'',`#${sel.y}-${String(sel.m).padStart(2,'0')}-${String(sel.d).padStart(2,'0')}`);
+}
+(function initHash(){
+  const h=hashToSel();
+  if(h){sel={y:h.y,m:h.mo,d:h.d};viewY=h.y;viewM=h.mo;}
+})();
+
 function tick(){
+  const prevD=now.d;
   now=bjParts(new Date());
   document.getElementById('clock').textContent=`${now.h}:${now.mi}:${now.s}`;
   document.getElementById('date').textContent=new Intl.DateTimeFormat('zh-CN',{
     timeZone:'Asia/Shanghai',year:'numeric',month:'long',day:'numeric',weekday:'long'}).format(new Date());
+  if(prevD!==now.d)renderCountdown();
 }
 tick();setInterval(tick,1000);
 
 function doSolar(y,m,d){return Solar.fromYmd(y,m,d);}
+
+/* 倒计时 */
+function daysUntil(date){
+  const t=new Date(now.y,now.m-1,now.d);
+  return Math.round((date-t)/86400000);
+}
+function nextNewYear(){
+  const t=new Date(now.y,now.m-1,now.d);
+  let ny=new Date(now.y,0,1);
+  if(ny<t)ny=new Date(now.y+1,0,1);
+  return ny;
+}
+function nextSpringFestival(){
+  const l=doSolar(now.y,now.m,now.d).getLunar();
+  let ly=l.getYear();
+  let sf=Lunar.fromYmd(ly,1,1).getSolar();
+  let d=new Date(sf.getYear(),sf.getMonth()-1,sf.getDay());
+  const t=new Date(now.y,now.m-1,now.d);
+  if(d<t){ly++;sf=Lunar.fromYmd(ly,1,1).getSolar();d=new Date(sf.getYear(),sf.getMonth()-1,sf.getDay());}
+  return {date:d,ly};
+}
+function renderCountdown(){
+  const dny=daysUntil(nextNewYear());
+  const sf=nextSpringFestival(),dsf=daysUntil(sf.date);
+  const parts=[];
+  if(dny===0)parts.push('🎉 元旦快乐');
+  else parts.push(`距元旦 ${dny} 天`);
+  if(dsf===0)parts.push('🧧 春节快乐');
+  else parts.push(`距春节 ${dsf} 天`);
+  document.getElementById('countdown').textContent=parts.join(' · ');
+}
+
 function dayLabel(s,l){
   const jq=l.getJieQi();if(jq)return {t:jq,c:'jq'};
   const lf=l.getFestivals();if(lf.length)return {t:lf[0],c:'fest'};
@@ -8677,11 +8838,106 @@ function renderCal(){
   }
   const el=document.getElementById('cal');el.innerHTML=rows.join('');
   el.querySelectorAll('.cell[data-d]').forEach(c=>c.onclick=()=>{
-    sel={y:viewY,m:viewM,d:+c.dataset.d};renderCal();renderAlmanac();
+    sel={y:viewY,m:viewM,d:+c.dataset.d};writeHash();renderCal();renderAlmanac();
   });
 }
 function esc(x){return String(x).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));}
 function metaRow(label,val,wide){return `<div class="${wide?'wide':''}"><b>${label}</b>${esc(val)}</div>`;}
+
+/* 复制 + toast */
+function toast(msg){
+  const el=document.getElementById('toast');
+  el.textContent=msg;el.classList.add('show');
+  clearTimeout(el._t);el._t=setTimeout(()=>el.classList.remove('show'),1600);
+}
+function almanacText(){
+  const s=doSolar(sel.y,sel.m,sel.d),l=s.getLunar();
+  const wd=WEEK[new Date(sel.y,sel.m-1,sel.d).getDay()];
+  const yi=l.getDayYi(),ji=l.getDayJi();
+  const jq=l.getJieQi();
+  const lines=[
+    `${sel.y}年${sel.m}月${sel.d}日 星期${wd}${jq?' · '+jq:''}`,
+    `农历 ${l.getYearInChinese()}年 ${l.getMonthInChinese()}月${l.getDayInChinese()}`,
+    `宜：${yi.length?yi.join('、'):'诸事不宜'}`,
+    `忌：${ji.length?ji.join('、'):'诸事不忌'}`,
+    `干支：${l.getYearInGanZhi()}年 ${l.getMonthInGanZhi()}月 ${l.getDayInGanZhi()}日`,
+    `冲煞：冲${l.getDayChongDesc()} 煞${l.getDaySha()}`,
+    `喜神：${l.getDayPositionXiDesc()} · 财神：${l.getDayPositionCaiDesc()} · 福神：${l.getDayPositionFuDesc()}`
+  ];
+  return lines.join('\n');
+}
+async function copyAlmanac(){
+  const txt=almanacText();
+  try{
+    await navigator.clipboard.writeText(txt);
+    toast('已复制到剪贴板');
+  }catch(e){
+    const ta=document.createElement('textarea');
+    ta.value=txt;ta.style.position='fixed';ta.style.opacity='0';
+    document.body.appendChild(ta);ta.select();
+    try{document.execCommand('copy');toast('已复制到剪贴板');}catch(e2){toast('复制失败，请手动选择');}
+    document.body.removeChild(ta);
+  }
+}
+
+function wrapText(ctx,text,maxWidth){
+  const parts=text.split(' · ');
+  const lines=[];let line='';
+  for(const p of parts){
+    const t=line?line+' · '+p:p;
+    if(ctx.measureText(t).width>maxWidth){
+      if(line)lines.push(line);
+      line=p;
+    }else line=t;
+  }
+  if(line)lines.push(line);
+  return lines;
+}
+function genShareImage(){
+  const s=doSolar(sel.y,sel.m,sel.d),l=s.getLunar();
+  const wd=WEEK[new Date(sel.y,sel.m-1,sel.d).getDay()];
+  const yi=l.getDayYi(),ji=l.getDayJi();
+  const W=720,H=960;
+  const c=document.createElement('canvas');
+  c.width=W;c.height=H;
+  const x=c.getContext('2d');
+  const g=x.createLinearGradient(0,0,0,H);
+  g.addColorStop(0,'#1d2671');g.addColorStop(1,'#c33764');
+  x.fillStyle=g;x.fillRect(0,0,W,H);
+  x.strokeStyle='rgba(255,255,255,.45)';x.lineWidth=3;x.strokeRect(28,28,W-56,H-56);
+  x.strokeStyle='rgba(255,255,255,.18)';x.lineWidth=1;x.strokeRect(40,40,W-80,H-80);
+  x.fillStyle='rgba(255,255,255,.7)';x.font='22px sans-serif';x.textAlign='center';
+  x.fillText('naxyblue.loc.cc',W/2,86);
+  x.fillStyle='#fff';x.font='bold 150px sans-serif';
+  x.fillText(String(sel.d),W/2,250);
+  x.font='34px sans-serif';
+  x.fillText(`${sel.y}年${sel.m}月 · 星期${wd}`,W/2,320);
+  x.fillStyle='#ffe08a';x.font='40px sans-serif';
+  x.fillText(`农历${l.getMonthInChinese()}月${l.getDayInChinese()}`,W/2,385);
+  x.fillStyle='#fff';x.font='28px sans-serif';
+  x.fillText(`${l.getYearInGanZhi()}年 ${l.getMonthInGanZhi()}月 ${l.getDayInGanZhi()}日`,W/2,435);
+  x.strokeStyle='rgba(255,255,255,.25)';x.beginPath();x.moveTo(90,470);x.lineTo(W-90,470);x.stroke();
+  x.textAlign='left';
+  let y=525;
+  x.fillStyle='#9ff0b0';x.font='bold 32px sans-serif';x.fillText('宜',80,y);
+  x.fillStyle='#fff';x.font='26px sans-serif';
+  wrapText(x,yi.length?yi.join(' · '):'诸事不宜',W-200).forEach(ln=>{y+=40;x.fillText(ln,80,y);});
+  y+=50;
+  x.fillStyle='#ffb0b0';x.font='bold 32px sans-serif';x.fillText('忌',80,y);
+  x.fillStyle='#fff';x.font='26px sans-serif';
+  wrapText(x,ji.length?ji.join(' · '):'诸事不忌',W-200).forEach(ln=>{y+=40;x.fillText(ln,80,y);});
+  y+=70;
+  x.fillStyle='rgba(255,255,255,.75)';x.font='24px sans-serif';x.textAlign='center';
+  x.fillText(`冲${l.getDayChongDesc()} 煞${l.getDaySha()}`,W/2,y);
+  y+=40;
+  x.fillText(`第 ${dayOfYear(sel.y,sel.m,sel.d)} 天 · 距年底 ${daysInYear(sel.y)-dayOfYear(sel.y,sel.m,sel.d)} 天`,W/2,y);
+  const url=c.toDataURL('image/png');
+  const a=document.createElement('a');
+  a.href=url;a.download=`黄历_${sel.y}-${sel.m}-${sel.d}.png`;
+  document.body.appendChild(a);a.click();document.body.removeChild(a);
+  toast('图片已生成并下载');
+}
+
 function renderAlmanac(){
   const s=doSolar(sel.y,sel.m,sel.d),l=s.getLunar();
   const wd=WEEK[new Date(sel.y,sel.m-1,sel.d).getDay()];
@@ -8691,15 +8947,21 @@ function renderAlmanac(){
   l.getFestivals().forEach(x=>tags.push(x));
   s.getFestivals().forEach(x=>tags.push(x));
   if(l.getOtherFestivals().length)tags.push(l.getOtherFestivals().join('、'));
-  let h=`<div class="al-head">
-    <span class="big">${sel.y}年${sel.m}月${sel.d}日 星期${wd}</span>
-    <span class="lun">农历 ${esc(l.getYearInChinese())}年 ${esc(l.getMonthInChinese())}月${esc(l.getDayInChinese())}</span>
-    ${tags.map(t=>`<span class="tag">${esc(t)}</span>`).join('')}
+  let h=`<div class="flip">
+    <button class="flip-nav" id="flip-prev" type="button" title="前一天">‹</button>
+    <div class="flip-body">
+      <div class="flip-ym">${sel.y}年${sel.m}月 · 星期${wd}${tags.length?' · '+tags.map(t=>esc(t)).join(' · '):''}</div>
+      <div class="flip-big">${sel.d}</div>
+      <div class="flip-lunar">农历${esc(l.getMonthInChinese())}月${esc(l.getDayInChinese())}</div>
+      <div class="flip-ganzhi">${esc(l.getYearInGanZhi())}年 ${esc(l.getMonthInGanZhi())}月 ${esc(l.getDayInGanZhi())}日</div>
+      <div class="flip-yj">
+        <div class="flip-yi"><b>宜</b> ${yi.length?esc(yi.join(' · ')):'诸事不宜'}</div>
+        <div class="flip-ji"><b>忌</b> ${ji.length?esc(ji.join(' · ')):'诸事不忌'}</div>
+      </div>
+    </div>
+    <button class="flip-nav" id="flip-next" type="button" title="后一天">›</button>
   </div>`;
-  h+=`<div class="yj">
-    <div class="yj-box yi"><div class="t">宜</div><div class="v">${yi.length?esc(yi.join(' · ')):'诸事不宜'}</div></div>
-    <div class="yj-box ji"><div class="t">忌</div><div class="v">${ji.length?esc(ji.join(' · ')):'诸事不忌'}</div></div>
-  </div>`;
+  h+=`<div class="actions"><button id="copy" type="button">复制黄历</button> <button id="share" type="button" class="primary">生成图片</button></div>`;
   const next=l.getNextJieQi(),prev=l.getPrevJieQi();
   const items=[
     metaRow('干支',`${l.getYearInGanZhi()}(${l.getYearShengXiao()}年) ${l.getMonthInGanZhi()} ${l.getDayInGanZhi()}`),
@@ -8719,13 +8981,184 @@ function renderAlmanac(){
     metaRow('彭祖百忌',l.getPengZuGan()+'；'+l.getPengZuZhi(),true),
     metaRow('禄',l.getDayLu(),true)
   ];
+  h+=`<div class="sec-title">黄历详情</div>`;
   h+=`<div class="meta">${items.join('')}</div>`;
+  const doy=dayOfYear(sel.y,sel.m,sel.d);
+  const diy=daysInYear(sel.y);
+  const evts=upcomingEvents();
+  let yc=`<div class="year-card">
+    <div class="yc-head"><span class="yc-title">全年进度</span><span class="yc-num">第 ${doy} 天 · 距年底 ${diy-doy} 天</span></div>
+    <div class="yc-bar"><div class="yc-fill" style="width:${(doy/diy*100).toFixed(1)}%"></div></div>
+    <div class="yc-foot">${sel.y} 年共 ${diy} 天</div>`;
+  if(evts.length){
+    yc+=`<div class="evt-title">之后的节日与节气</div>`;
+    evts.forEach(e=>{
+      yc+=`<div class="evt"><span class="n">${esc(e.n)}${e.t==='节气'?'（节气）':''}</span><span class="d">${e.date} · ${e.days}天后</span></div>`;
+    });
+  }
+  yc+=`</div>`;
+  h+=yc;
   document.getElementById('almanac').innerHTML=h;
+  document.getElementById('copy').onclick=copyAlmanac;
+  document.getElementById('share').onclick=genShareImage;
+  document.getElementById('flip-prev').onclick=()=>flipDay(-1);
+  document.getElementById('flip-next').onclick=()=>flipDay(1);
+  const fb=document.querySelector('.flip-body');
+  if(fb){fb.classList.remove('anim');void fb.offsetWidth;fb.classList.add('anim');}
 }
-document.getElementById('prev').onclick=()=>{viewM--;if(viewM<1){viewM=12;viewY--;}renderCal();};
-document.getElementById('next').onclick=()=>{viewM++;if(viewM>12){viewM=1;viewY++;}renderCal();};
-document.getElementById('today').onclick=()=>{now=bjParts(new Date());viewY=now.y;viewM=now.m;sel={y:now.y,m:now.m,d:now.d};renderCal();renderAlmanac();};
-renderCal();renderAlmanac();
+function flipDay(delta){
+  const d=new Date(sel.y,sel.m-1,sel.d+delta);
+  sel={y:d.getFullYear(),m:d.getMonth()+1,d:d.getDate()};
+  viewY=sel.y;viewM=sel.m;
+  writeHash();
+  renderCal();
+  renderAlmanac();
+}
+function dayOfYear(y,m,d){return Math.round((new Date(y,m-1,d)-new Date(y,0,1))/86400000)+1;}
+function daysInYear(y){return (y%4===0&&y%100!==0)||y%400===0?366:365;}
+function upcomingEvents(){
+  const res=[];
+  const base=new Date(sel.y,sel.m-1,sel.d);
+  for(let i=1;i<=60&&res.length<6;i++){
+    const dt=new Date(base.getTime()+i*86400000);
+    const y=dt.getFullYear(),m=dt.getMonth()+1,d=dt.getDate();
+    const s=Solar.fromYmd(y,m,d),l=s.getLunar();
+    const jq=l.getJieQi();
+    if(jq)res.push({n:jq,t:'节气',days:i,date:`${m}月${d}日`});
+    s.getFestivals().forEach(n=>res.push({n,t:'节日',days:i,date:`${m}月${d}日`}));
+    l.getFestivals().forEach(n=>res.push({n,t:'节日',days:i,date:`${m}月${d}日`}));
+  }
+  return res.slice(0,6);
+}
+
+/* 日期计算 */
+function fmtDate(d){return `${d.getFullYear()}年${d.getMonth()+1}月${d.getDate()}日`;}
+function wdName(d){return '星期'+WEEK[d.getDay()];}
+function parseDate(v){return v?new Date(v+'T00:00:00'):null;}
+function dcTodayISO(){return `${now.y}-${String(now.m).padStart(2,'0')}-${String(now.d).padStart(2,'0')}`;}
+function initDC(){
+  const iso=dcTodayISO();
+  ['dcd1','dcd2','dca-date','dcc-date'].forEach(id=>{const e=document.getElementById(id);if(e)e.value=iso;});
+  const bd=document.getElementById('dcb-date');if(bd)bd.value='2000-01-01';
+}
+function switchTab(tab){
+  document.querySelectorAll('.dc-tab').forEach(b=>b.classList.toggle('on',b.dataset.tab===tab));
+  ['diff','add','countdown','birthday','lunar'].forEach(k=>{
+    document.getElementById('pane-'+k).hidden=(k!==tab);
+  });
+}
+function bindDC(){
+  document.querySelectorAll('.dc-tab').forEach(b=>b.onclick=()=>switchTab(b.dataset.tab));
+  document.getElementById('dcd1').onchange=calcDiff;
+  document.getElementById('dcd2').onchange=calcDiff;
+  document.getElementById('dca-date').onchange=calcAdd;
+  document.getElementById('dca-n').oninput=calcAdd;
+  document.getElementById('dca-op').onchange=calcAdd;
+  document.getElementById('dca-unit').onchange=calcAdd;
+  document.getElementById('dcc-date').onchange=calcCountdown;
+  document.getElementById('dcb-date').onchange=calcBirthday;
+  document.getElementById('lun-y').oninput=calcLunar;
+  document.getElementById('lun-m').oninput=calcLunar;
+  document.getElementById('lun-d').oninput=calcLunar;
+  document.getElementById('lun-leap').onchange=calcLunar;
+}
+function calcDiff(){
+  const a=parseDate(document.getElementById('dcd1').value);
+  const b=parseDate(document.getElementById('dcd2').value);
+  const out=document.getElementById('dco-diff');
+  if(!a||!b){out.innerHTML='';return;}
+  const d=Math.round((b-a)/86400000),abs=Math.abs(d);
+  out.innerHTML=`相差 <span class="big">${abs}</span> 天（${d>=0?'往后':'往前'}）· 含首尾共 <b>${abs+1}</b> 个日历天<br>
+    <span class="dim">${fmtDate(a)} ${wdName(a)} → ${fmtDate(b)} ${wdName(b)}</span>`;
+}
+function calcAdd(){
+  const base=parseDate(document.getElementById('dca-date').value);
+  const n=+document.getElementById('dca-n').value||0;
+  const op=document.getElementById('dca-op').value;
+  const unit=document.getElementById('dca-unit').value;
+  const out=document.getElementById('dco-add');
+  if(!base){out.innerHTML='';return;}
+  const delta=op==='+'?n:-n;
+  const r=new Date(base.getTime());
+  if(unit==='d')r.setDate(r.getDate()+delta);
+  else if(unit==='w')r.setDate(r.getDate()+delta*7);
+  else if(unit==='m')r.setMonth(r.getMonth()+delta);
+  else r.setFullYear(r.getFullYear()+delta);
+  const un={d:'天',w:'周',m:'个月',y:'年'}[unit];
+  out.innerHTML=`结果 <span class="big">${fmtDate(r)}</span> ${wdName(r)}<br>
+    <span class="dim">${fmtDate(base)} ${op} ${n} ${un} = ${fmtDate(r)}</span>`;
+}
+function calcCountdown(){
+  const t=parseDate(document.getElementById('dcc-date').value);
+  const out=document.getElementById('dco-countdown');
+  if(!t){out.innerHTML='';return;}
+  const today=new Date(now.y,now.m-1,now.d);
+  const d=Math.round((t-today)/86400000);
+  if(d===0)out.innerHTML=`就是 <b>今天</b> 🎉`;
+  else if(d>0)out.innerHTML=`还有 <span class="big">${d}</span> 天 · ${fmtDate(t)} ${wdName(t)}`;
+  else out.innerHTML=`已过去 <span class="big">${-d}</span> 天 · ${fmtDate(t)} ${wdName(t)}`;
+}
+function calcBirthday(){
+  const b=parseDate(document.getElementById('dcb-date').value);
+  const out=document.getElementById('dco-birthday');
+  if(!b){out.innerHTML='';return;}
+  const today=new Date(now.y,now.m-1,now.d);
+  let age=today.getFullYear()-b.getFullYear();
+  const mm=today.getMonth()-b.getMonth();
+  if(mm<0||(mm===0&&today.getDate()<b.getDate()))age--;
+  const lived=Math.round((today-b)/86400000);
+  let next=new Date(today.getFullYear(),b.getMonth(),b.getDate());
+  if(next<today)next=new Date(today.getFullYear()+1,b.getMonth(),b.getDate());
+  const until=Math.round((next-today)/86400000);
+  const xz=Solar.fromYmd(b.getFullYear(),b.getMonth()+1,b.getDate()).getXingZuo();
+  const nextAge=next.getFullYear()-b.getFullYear();
+  out.innerHTML=`周岁 <span class="big">${age}</span> · 虚岁 <b>${age+1}</b> · ${xz}座<br>
+    <span class="dim">已活 ${lived} 天 · 距${nextAge}岁生日还有 ${until} 天（${fmtDate(next)}）</span>`;
+}
+function calcLunar(){
+  const y=+document.getElementById('lun-y').value;
+  const m=+document.getElementById('lun-m').value;
+  const d=+document.getElementById('lun-d').value;
+  const leap=document.getElementById('lun-leap').checked;
+  const out=document.getElementById('dco-lunar');
+  if(!y||!m||!d){out.innerHTML='';return;}
+  const lm=leap?-m:m;
+  try{
+    const l=Lunar.fromYmd(y,lm,d);
+    const s=l.getSolar();
+    const sy=s.getYear(),sm=s.getMonth(),sd=s.getDay();
+    const wd=WEEK[new Date(sy,sm-1,sd).getDay()];
+    out.innerHTML=`对应公历 <span class="big">${sy}年${sm}月${sd}日</span> 星期${wd}<br>
+      <span class="dim">农历 ${y}年${leap?'闰':''}${l.getMonthInChinese()}月${l.getDayInChinese()}</span>`;
+  }catch(e){
+    out.innerHTML=`<span class="dim">无效的农历日期：${y}年${leap?'闰':''}${m}月${d}日</span>`;
+  }
+}
+function prevMonth(){viewM--;if(viewM<1){viewM=12;viewY--;}renderCal();}
+function nextMonth(){viewM++;if(viewM>12){viewM=1;viewY++;}renderCal();}
+function goToday(){now=bjParts(new Date());viewY=now.y;viewM=now.m;sel={y:now.y,m:now.m,d:now.d};writeHash();renderCal();renderAlmanac();renderCountdown();}
+function bindKeyboard(){
+  document.addEventListener('keydown',(e)=>{
+    const t=e.target;
+    if(t&&(t.tagName==='INPUT'||t.tagName==='SELECT'||t.tagName==='TEXTAREA'))return;
+    switch(e.key){
+      case 'ArrowLeft':flipDay(-1);e.preventDefault();break;
+      case 'ArrowRight':flipDay(1);e.preventDefault();break;
+      case 'ArrowUp':case 'PageUp':prevMonth();e.preventDefault();break;
+      case 'ArrowDown':case 'PageDown':nextMonth();e.preventDefault();break;
+      case 't':case 'T':case 'Home':goToday();e.preventDefault();break;
+    }
+  });
+}
+document.getElementById('prev').onclick=prevMonth;
+document.getElementById('next').onclick=nextMonth;
+document.getElementById('today').onclick=goToday;
+window.addEventListener('hashchange',()=>{
+  const h=hashToSel();
+  if(h){sel={y:h.y,m:h.mo,d:h.d};viewY=h.y;viewM=h.mo;renderCal();renderAlmanac();}
+});
+renderCal();renderAlmanac();renderCountdown();
+initDC();bindDC();bindKeyboard();switchTab('diff');calcDiff();calcAdd();calcCountdown();calcBirthday();calcLunar();
 </script>
 </body>
 </html>
