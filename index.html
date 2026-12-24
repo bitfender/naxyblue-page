@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>naxyblue.loc.cc · 日历∮</title>
+<title>naxyblue.loc.cc · 日历∞</title>
 <style>
   :root{--glass:rgba(255,255,255,.09);--line:rgba(255,255,255,.18);--txt:#fff;--sub:rgba(255,255,255,.75);--green:#9ff0b0;--red:#ffb0b0;--gold:#ffe08a}
   *{box-sizing:border-box}
@@ -80,17 +80,20 @@
   .meta-toggle{display:block;margin:10px auto 0;font:inherit;cursor:pointer;color:var(--sub);
     background:transparent;border:none;padding:.3rem .6rem;font-size:.82rem;opacity:.8}
   .meta-toggle:hover{opacity:1}
-  .foot{text-align:center;font-size:.76rem;opacity:.6;margin-top:18px}
+  .foot{margin-top:30px;padding-top:16px;border-top:1px solid rgba(255,255,255,.14);
+    display:flex;align-items:center;justify-content:center;gap:14px;flex-wrap:wrap;text-align:center}
+  .foot-note{font-size:.78rem;opacity:.62;letter-spacing:.5px}
   .countdown{text-align:center;font-size:.92rem;opacity:.9;margin-top:.55rem;letter-spacing:.5px}
   #copy{margin-left:auto}
   .toast{position:fixed;left:50%;bottom:34px;transform:translateX(-50%) translateY(16px);
     background:rgba(0,0,0,.78);color:#fff;padding:.5rem 1.05rem;border-radius:999px;font-size:.86rem;
     opacity:0;transition:.25s;pointer-events:none;z-index:99}
   .toast.show{opacity:1;transform:translateX(-50%) translateY(0)}
-  .totop{align-self:flex-end;margin-top:4px;width:46px;height:46px;border-radius:50%;
+  .totop{flex:0 0 auto;width:34px;height:34px;border-radius:50%;
     background:rgba(255,255,255,.22);border:1px solid var(--line);
-    color:var(--txt);font-size:1.3rem;cursor:pointer;z-index:999;transition:.25s;
-    display:flex;align-items:center;justify-content:center}
+    color:var(--txt);font-size:1rem;cursor:pointer;z-index:999;transition:.25s;
+    display:flex;align-items:center;justify-content:center;padding:0;line-height:1}
+  .totop:hover{background:rgba(255,255,255,.32)}
   .dc-tabs{display:flex;gap:6px;margin-bottom:14px;flex-wrap:wrap}
   .dc-tab{font:inherit;cursor:pointer;color:var(--txt);background:rgba(255,255,255,.12);
     border:1px solid var(--line);border-radius:9px;padding:.4rem .85rem;font-size:.88rem;transition:.15s}
@@ -150,6 +153,30 @@
   .dc-check{display:flex;align-items:center;gap:5px;font-size:.88rem}
   .dc-check input{accent-color:#9ff0b0;width:16px;height:16px}
   @media(max-width:480px){.cell{min-height:52px}.cell .g{font-size:.95rem}.cell .l{font-size:.64rem}.yj{grid-template-columns:1fr}.flip-big{font-size:2.6rem}.flip-yj{grid-template-columns:1fr}}
+  /* 使用条款 / 隐私政策（折叠） */
+  .legal{width:100%;max-width:720px;display:flex;flex-direction:column;gap:8px;margin-top:16px}
+  .legal details{background:var(--glass);border:1px solid var(--line);border-radius:12px;
+    backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px);box-shadow:0 6px 24px rgba(0,0,0,.14);overflow:hidden}
+  .legal summary{list-style:none;cursor:pointer;margin:0;padding:.8rem 1.05rem;
+    display:flex;align-items:center;gap:10px;font-size:.9rem;font-weight:500;color:var(--sub);
+    letter-spacing:1px;user-select:none;transition:background .15s,color .15s}
+  .legal summary::-webkit-details-marker{display:none}
+  .legal summary::marker{content:""}
+  .legal summary::before{content:"";flex:0 0 auto;width:6px;height:6px;border-radius:50%;background:var(--gold);opacity:.85}
+  .legal summary .ttl{flex:1;line-height:1.4}
+  .legal summary::after{content:"▾";flex:0 0 auto;margin-right:2px;font-size:.85rem;line-height:1;
+    color:rgba(255,255,255,.7);transition:transform .22s ease}
+  .legal details[open] summary{color:var(--txt)}
+  .legal details[open] summary::after{transform:rotate(180deg)}
+  .legal summary:hover{background:rgba(255,255,255,.07)}
+  .legal-body{padding:.1rem 1.05rem 1.05rem;font-size:.84rem;line-height:1.8;opacity:.94;color:var(--sub)}
+  .legal-body h4{margin:1.05rem 0 .35rem;font-size:.85rem;color:var(--txt);font-weight:600;letter-spacing:.5px}
+  .legal-body h4:first-child{margin-top:.15rem}
+  .legal-body ol,.legal-body ul{margin:.3rem 0 .3rem 1.2rem;padding:0}
+  .legal-body li{margin:.28rem 0}
+  .legal-body p{margin:.5rem 0}
+  .legal-meta{margin-top:1rem;padding-top:.75rem;border-top:1px dashed rgba(255,255,255,.16);
+    font-size:.76rem;opacity:.55}
 </style>
 </head>
 <body>
@@ -244,9 +271,50 @@
   </div>
 </div>
 
-<div class="foot">北京时间 · 农历/宜忌由 lunar-javascript 本地计算，无需联网</div>
+<div class="foot">
+  <span class="foot-note">北京时间 · 农历/宜忌由 lunar-javascript 本地计算，无需联网</span>
+  <button class="totop" id="totop" type="button" title="回到顶部">↑</button>
+</div>
+
+<div class="legal">
+  <details>
+    <summary><span class="ttl">使用条款</span></summary>
+    <div class="legal-body">
+      <h4>1. 服务说明</h4>
+      <p>本站为个人提供的日历、老黄历、节气节日与日期计算等工具，仅供个人学习与日常参考，不收取任何费用。</p>
+      <h4>2. 使用范围</h4>
+      <p>您可以自由访问与使用本站功能，但不得用于任何非法、恶意或商业用途，不得对本站进行攻击、批量爬取或以技术手段干扰正常服务。</p>
+      <h4>3. 内容性质</h4>
+      <p>本站展示的农历、宜忌、节气、节日等传统历法信息由本地脚本计算得出，仅供文化参考，不构成任何专业意见或决策依据。请勿将其作为医疗、法律、投资、出行等重大决策的唯一依据。</p>
+      <h4>4. 知识产权</h4>
+      <p>页面代码、设计及相关内容的著作权归运营者所有。未经许可，请勿整体复制、镜像或用于商业发布。</p>
+      <h4>5. 免责声明</h4>
+      <p>本站按“现状”提供，不保证信息绝对准确、完整或持续可用。因使用本站信息造成的任何直接或间接损失，本站不承担责任。</p>
+      <h4>6. 条款变更</h4>
+      <p>我们可能适时更新本条款，更新后将在本页面公示。继续使用即视为接受更新后的条款。</p>
+      <div class="legal-meta">最近更新：2026 年 12 月 24 日</div>
+    </div>
+  </details>
+  <details>
+    <summary><span class="ttl">隐私政策</span></summary>
+    <div class="legal-body">
+      <h4>1. 无账号、无收集</h4>
+      <p>本站不要求注册或登录，不收集姓名、手机号、邮箱等个人信息。</p>
+      <h4>2. 本地计算</h4>
+      <p>农历、宜忌、节气等均在您的浏览器本地完成，不会将您的输入上传至服务器。</p>
+      <h4>3. 服务器日志</h4>
+      <p>为保障安全与稳定，服务器可能自动记录访问日志（如 IP、访问时间、浏览器类型、访问的页面），仅用于故障排查与安全防护，不用于识别个人身份，也不会出售或提供给第三方。</p>
+      <h4>4. Cookie 与追踪</h4>
+      <p>本站不使用广告追踪或个性化推荐类 Cookie，也不会基于您的行为画像推送内容。</p>
+      <h4>5. 第三方服务</h4>
+      <p>如本站使用域名解析或保活服务，相关第三方可能按其自有规则处理网络请求信息，请参阅对应服务商的隐私政策。</p>
+      <h4>6. 数据安全</h4>
+      <p>本站采取合理措施保护服务器安全，但无法保证绝对安全，敬请知悉。</p>
+      <div class="legal-meta">最近更新：2026 年 12 月 24 日</div>
+    </div>
+  </details>
+</div>
 <div class="toast" id="toast"></div>
-<button class="totop" id="totop" type="button" title="回到顶部">↑</button>
 
 <script>
 /* ===== lunar-javascript v1.7.9 (bundled) ===== */
